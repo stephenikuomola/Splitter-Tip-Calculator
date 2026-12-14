@@ -322,12 +322,14 @@ input[type='number']::-webkit-outer-spin-button {
 
 input[type='number'] {
   -moz-appearance: textfield;
+  -webkit-appearance: textfield; 
+  appearance: textfield;
 }
 
 /* Customize the arrow for a select element */
 select {
   /* The placeholder color */
-  /* color: black */
+  color: inherit 
 
   /* hides the native UI */
   -webkit-appearance: none;
