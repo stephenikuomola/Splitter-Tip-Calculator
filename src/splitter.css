@@ -1,3 +1,6 @@
+/* The Props */
+@import "npm:open-props/open-props.min.css";
+
 :root {
   /* Colors */
   --black: hsl(0, 0%, 0%);
@@ -86,3 +89,36 @@
   --sr-only-left: -1000px;
   --sr-only-top: auto;
 }
+
+/* CSS Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow: hidden;
+  /* The style below prevents font-style inflation */
+  text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+
+/* Set core root defaults */
+html:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* For screen readers */
+.sr-only {
+  position: absolute;
+  width: var(--sr-only-width);
+  height: var(--sr-only-height);
+  padding: var(--sr-only-padding);
+  margin: var(--sr-only-margin);
+  border-width: var(--sr-only-border-width);
+  left: var(--sr-only-left);
+  top: var(--sr-only-top);
+}
+

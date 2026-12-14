@@ -162,15 +162,12 @@ The Tip Calculator should be responsive across all devices.
 ## Resets
 
 ```css
-* {
-  margin: 0;
-  padding: 0;
-}
-
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
