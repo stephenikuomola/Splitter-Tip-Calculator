@@ -258,6 +258,7 @@ input,
 textarea,
 select {
   font: inherit;
+  color: inherit;
   max-inline-size: 100%;
   inline-size: 100%;
 }
