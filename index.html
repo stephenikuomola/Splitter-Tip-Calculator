@@ -77,25 +77,110 @@
                 aria-hidden="true"
               />
               <input
+                aria-invalid="false"
+                aria-errormessage="bill-error"
                 type="number"
                 id="bill"
                 name="bill"
                 placeholder="0"
+                inputmode="decimal"
                 min="0.1"
               />
             </div>
-            <p
+            <p role="alert">
+            <span
               id="bill-error"
-              role="alert"
-              aria-live="assertive"
+              class="errormessage"
+              aria-live="polite"
               aria-hidden="true"
               aria-atomic="true"
             >
               Can't be zero
+            </span>
             </p>
           </div>
           <fieldset>
             <legend>Select Tip %</legend>
+            <label for="tip-5">
+              <input
+                type="radio"
+                name="tip"
+                id="tip-5"
+                value="5"
+                aria-checked="false"
+                aria-labelledby="tip-5-percent"
+                class=""
+              />
+              <span id="tip-5-percent">5%</span>
+            </label>
+            <label for="tip-10">
+              <input
+                type="radio"
+                name="tip"
+                id="tip-10"
+                value="10"
+                aria-checked="false"
+                aria-labelledby="tip-10-percent"
+              />
+              <span id="tip-10-percent">10%</span>
+            </label>
+            <label for="tip-15">
+              <input
+                type="radio"
+                name="tip"
+                id="tip-15"
+                value="15"
+                aria-checked="false"
+                aria-labelledby="tip-15-percent"
+              />
+              <span id="tip-15-percent">15%</span>
+            </label>
+            <label for="tip-25">
+              <input
+                type="radio"
+                name="tip"
+                id="tip-25"
+                value="25"
+                aria-checked="false"
+                aria-labelledby="tip-25-percent"
+              />
+              <span id="tip-25-percent">25%</span>
+            </label>
+            <label for="tip-50">
+              <input
+                type="radio"
+                name="tip"
+                id="tip-50"
+                value="50"
+                aria-checked="false"
+                aria-labelledby="tip-50-percent"
+                inputmode="numeric"
+              />
+              <span id="tip-50-percent">50%</span>
+            </label>
+            <label for="tip-custom">
+              <input
+                type="number"
+                name="tip"
+                id="tip-custom"
+                placeholder="Custom"
+                aria-invalid="false"
+                aria-errormessage="tip-custom-error"
+                minimum="1"
+                step="1"
+                inputmode="numeric"
+              />
+              <p>
+                <span
+                  id="tip-custom-error"
+                  class="errormessage"
+                  aria-live="polite"
+                  aria-hidden="false"
+                  aria-atomic="true"
+                >
+                  Can't be zero
+                </span>
+              </p>
           </fieldset>
           <div class="number-of-people-section">
             <label for="number-of-people">Number of people</label>
@@ -112,16 +197,20 @@
                 placeholder="0"
                 min="1"
                 step="1"
+                aria-invalid="false"
+                aria-errormessage="number-of-people-error"
               />
             </div>
-            <p
+            <p role="alert">
+              <span
               id="number-of-people-error"
-              role="alert"
-              aria-live="assertive"
+              class="errormessage"
+              aria-live="polite"
               aria-hidden="true"
               aria-atomic="true"
             >
               Can't be zero
+            </span>
             </p>
           </div>
           <div class="results-section">
@@ -129,25 +218,25 @@
               <div class="result-section__wrapper-tip-amount-per-person">
                 <p
                   class="results-section-feedback-text"
-                  title="The tip amount per person"
+                  title="The tip amount for each person"
                 >
                   <span>Tip Amount</span>
                   <span>/ person</span>
                 </p>
-                <output for="" form="form">₦0.00</output>
+                <output name="tip-per-person" form="form">₦0.00</output>
               </div>
               <div class="result-section__wrapper-total-per-person">
                 <p
                   class="results-section-feedback-text"
-                  title="total per person"
+                  title="The total amount for each person"
                 >
                   <span>Total</span>
                   <span>/ person</span>
                 </p>
-                <output for="" form="form">₦0.00</output>
+                <output name="total-per-person" form="form">₦0.00</output>
               </div>
             </div>
-            <button type="button" class="reset-btn">Reset</button>
+            <button type="button" class="reset-btn" disabled>Reset</button>
           </div>
         </form>
       </section>

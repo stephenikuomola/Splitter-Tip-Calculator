@@ -17,10 +17,10 @@ export default defineConfig([
     '.vscode/**'
   ]),
   {
-    files: ['**/*.{js,mjs,cjs}'],
-    plugins: { js },
     extends: ['js/recommended'],
+    files: ['**/*.{js,mjs,cjs}'],
     languageOptions: { globals: globals.browser },
+    plugins: { js },
     rules: {
       'no-dupe-args': ['error'],
       'no-dupe-class-members': ['error'],
@@ -31,9 +31,18 @@ export default defineConfig([
       'no-sparse-arrays': ['error'],
       'no-this-before-super': ['error'],
       'no-unreachable': ['error'],
-      'no-useless-assignment': ['error'],
-      'no-var': ['error'],
       'no-unsafe-finally': ['error'],
+      'no-useless-assignment': ['error'],
+      'no-useless-constructor': ['error'],
+      'no-useless-rename': [
+        'error',
+        {
+          ignoreDestructuring: false,
+          ignoreExport: false,
+          ignoreImport: false
+        }
+      ],
+      'no-var': ['error'],
       'prefer-const': [
         'error',
         {
@@ -41,15 +50,6 @@ export default defineConfig([
           ignoreReadBeforeAssign: false
         }
       ],
-      'no-useless-rename': [
-        'error',
-        {
-          ignoreDestructuring: false,
-          ignoreImport: false,
-          ignoreExport: false
-        }
-      ],
-      'no-useless-constructor': ['error'],
       quotes: ['error', 'single', { allowTemplateLiterals: true }],
       semi: ['error']
     }
@@ -72,8 +72,8 @@ export default defineConfig([
       'perfectionist/sort-imports': [
         'error',
         {
-          type: 'natural',
-          order: 'asc'
+          order: 'asc',
+          type: 'natural'
         }
       ]
     }
@@ -84,20 +84,42 @@ export default defineConfig([
     rules: {
       'jsdoc/check-access': ['error'],
       'jsdoc/check-alignment': ['error'],
+      'jsdoc/check-indentation': ['error'],
+      'jsdoc/check-line-alignment': ['error'],
       'jsdoc/check-param-names': ['error'], // Recommended
       'jsdoc/check-property-names': ['error'], // Recommended
-      'jsdoc/check-tag-names': ['error'], // Recommended
       'jsdoc/check-syntax': ['error'],
+      'jsdoc/check-tag-names': ['error'], // Recommended
+      'jsdoc/check-template-names': ['error'],
       'jsdoc/check-types': ['error'], // Recommended
       'jsdoc/check-values': ['error'],
+      'jsdoc/convert-to-jsdoc-comments': ['error'],
       'jsdoc/empty-tags': ['error'], // Recommended
+      'jsdoc/escape-inline-tags': ['error'],
       'jsdoc/implements-on-classes': ['error'], // Recommended
+      'jsdoc/imports-as-dependencies': ['error'],
+      'jsdoc/informative-docs': ['error'],
+      'jsdoc/lines-before-block': ['error'],
+      'jsdoc/match-description': ['error'],
+      'jsdoc/match-name': ['error'],
       'jsdoc/multiline-blocks': ['error'], // Recommended
+      'jsdoc/no-bad-blocks': ['error'],
+      'jsdoc/no-blank-block-descriptions': ['error'],
+      'jsdoc/no-defaults': ['error'],
       'jsdoc/no-multi-asterisks': ['error'], // Recommended
+      'jsdoc/no-restricted-syntax': ['error'],
+      'jsdoc/no-types': ['error'],
       'jsdoc/no-undefined-types': ['error'], // Recommended
+      'jsdoc/reject-any-type': ['error'],
+      'jsdoc/reject-function-type': ['error'],
       'jsdoc/require-asterisk-prefix': ['error'],
       'jsdoc/require-description': ['error'],
+      'jsdoc/require-description-complete-sentence': ['error'],
+      'jsdoc/require-example': ['error'],
+      'jsdoc/require-hyphen-before-param-description': ['error'],
       'jsdoc/require-jsdoc': ['error'], // Recommended
+      'jsdoc/require-next-description': ['error'],
+      'jsdoc/require-next-type': ['error'],
       'jsdoc/require-param': ['error'], // Recommended
       'jsdoc/require-param-description': ['error'], // Recommended
       'jsdoc/require-param-name': ['error'], // Recommended
@@ -106,52 +128,29 @@ export default defineConfig([
       'jsdoc/require-property-description': ['error'], // Recommended
       'jsdoc/require-property-name': ['error'], // Recommended
       'jsdoc/require-property-type': ['error'], // Recommended
+      'jsdoc/require-rejects': ['error'],
       'jsdoc/require-returns': ['error'], // Recommended
       'jsdoc/require-returns-check': ['error'], // Recommended
       'jsdoc/require-returns-description': ['error'], // Recommended
       'jsdoc/require-returns-type': ['error'], // Recommended
-      'jsdoc/require-yields': ['error'], // Recommended
-      'jsdoc/require-yields-check': ['error'], // Recommended
-      'jsdoc/tag-lines': ['error'], // Recommended
-      'jsdoc/valid-types': ['error'], // Recommend
-      'jsdoc/check-indentation': ['error'],
-      'jsdoc/check-line-alignment': ['error'],
-      'jsdoc/check-template-names': ['error'],
-      'jsdoc/convert-to-jsdoc-comments': ['error'],
-      'jsdoc/escape-inline-tags': ['error'],
-      'jsdoc/imports-as-dependencies': ['error'],
-      'jsdoc/informative-docs': ['error'],
-      'jsdoc/lines-before-block': ['error'],
-      'jsdoc/match-description': ['error'],
-      'jsdoc/match-name': ['error'],
-      'jsdoc/no-bad-blocks': ['error'],
-      'jsdoc/no-blank-block-descriptions': ['error'],
-      'jsdoc/no-defaults': ['error'],
-      'jsdoc/no-restricted-syntax': ['error'],
-      'jsdoc/no-types': ['error'],
-      'jsdoc/reject-any-type': ['error'],
-      'jsdoc/reject-function-type': ['error'],
-      'jsdoc/require-description-complete-sentence': ['error'],
-      'jsdoc/require-example': ['error'],
-      'jsdoc/require-hyphen-before-param-description': ['error'],
-      'jsdoc/require-next-description': ['error'],
-      'jsdoc/require-next-type': ['error'],
-      'jsdoc/require-rejects': ['error'],
       'jsdoc/require-template': ['error'],
       'jsdoc/require-template-description': ['error'],
       'jsdoc/require-throws': ['error'],
       'jsdoc/require-throws-description': ['error'],
       'jsdoc/require-throws-type': ['error'],
+      'jsdoc/require-yields': ['error'], // Recommended
+      'jsdoc/require-yields-check': ['error'], // Recommended
       'jsdoc/sort-tags': ['error'],
+      'jsdoc/tag-lines': ['error'], // Recommended
       'jsdoc/text-escaping': ['error'],
-      'jsdoc/type-formatting': ['error']
+      'jsdoc/type-formatting': ['error'],
+      'jsdoc/valid-types': ['error'] // Recommend
     }
   },
   {
     extends: ['css/recommended'],
     files: ['**/*.css'],
     language: 'css/css',
-    plugins: { css },
     languageOptions: {
       customSyntax: {
         atrules: {
@@ -161,11 +160,15 @@ export default defineConfig([
         }
       }
     },
+    plugins: { css },
     rules: {
       'css/prefer-logical-properties': 'error'
     }
   },
+  ...eslintPluginJsonc.configs.base,
   {
+    files: ['**/*.json'],
+    language: 'jsonc/json',
     rules: {
       'jsonc/auto': ['error'],
       'jsonc/no-bigint-literals': ['error'],
@@ -220,6 +223,5 @@ export default defineConfig([
     }
   },
   eslintConfigPrettier,
-  eslintPluginPrettierRecommended,
-  ...eslintPluginJsonc.configs['recommended-with-json']
+  eslintPluginPrettierRecommended
 ])
