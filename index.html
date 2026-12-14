@@ -69,34 +69,36 @@
         <!-- Most likely CSS Grid might be used here -->
         <form id="form" novalidate>
           <div class="bill-section">
-            <label for="bill">Bill</label>
-            <div class="bill-section__input-container">
-              <img
-                src="./assets/images/icon-naira.svg"
-                alt=""
-                aria-hidden="true"
-              />
-              <input
-                aria-invalid="false"
-                aria-errormessage="bill-error"
-                type="number"
-                id="bill"
-                name="bill"
-                placeholder="0"
-                inputmode="decimal"
-                min="0.1"
-              />
-            </div>
+            <label for="bill">
+              <span class="bill-section__label-text">Bill</span>
+              <div class="bill-section__input-container">
+                <img
+                  src="./assets/images/icon-naira.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <input
+                  aria-invalid="false"
+                  aria-errormessage="bill-error"
+                  type="number"
+                  id="bill"
+                  name="bill"
+                  placeholder="0"
+                  inputmode="decimal"
+                  min="0.1"
+                />
+              </div>
+            </label>
             <p role="alert">
-            <span
-              id="bill-error"
-              class="errormessage"
-              aria-live="polite"
-              aria-hidden="true"
-              aria-atomic="true"
-            >
-              Can't be zero
-            </span>
+              <span
+                id="bill-error"
+                class="errormessage"
+                aria-live="polite"
+                aria-hidden="true"
+                aria-atomic="true"
+              >
+                Can't be zero
+              </span>
             </p>
           </div>
           <fieldset>
@@ -154,6 +156,7 @@
               <span id="tip-50-percent">50%</span>
             </label>
             <label for="tip-custom">
+              <span class="sr-only">Enter a Custom Tip</span>
               <input
                 type="number"
                 name="tip"
@@ -165,47 +168,52 @@
                 step="1"
                 inputmode="numeric"
               />
-              <p>
-                <span
-                  id="tip-custom-error"
-                  class="errormessage"
-                  aria-live="polite"
-                  aria-hidden="false"
-                  aria-atomic="true"
-                >
-                  Can't be zero
-                </span>
-              </p>
-          </fieldset>
-          <div class="number-of-people-section">
-            <label for="number-of-people">Number of people</label>
-            <div class="number-of-people-section__input-container">
-              <img
-                src="./assets/images/icon-person.svg"
-                alt=""
-                aria-hidden="true"
-              />
-              <input
-                type="number"
-                id="number-of-people"
-                name="number-of-people"
-                placeholder="0"
-                min="1"
-                step="1"
-                aria-invalid="false"
-                aria-errormessage="number-of-people-error"
-              />
-            </div>
+            </label>
             <p role="alert">
               <span
-              id="number-of-people-error"
-              class="errormessage"
-              aria-live="polite"
-              aria-hidden="true"
-              aria-atomic="true"
-            >
-              Can't be zero
-            </span>
+                id="tip-custom-error"
+                class="errormessage"
+                aria-live="polite"
+                aria-hidden="false"
+                aria-atomic="true"
+              >
+                Can't be zero
+              </span>
+            </p>
+          </fieldset>
+          <div class="number-of-people-section">
+            <label for="number-of-people">
+              <span class="number-of-people-section__label-text"
+                >Number of People</span
+              >
+              <div class="number-of-people-section__input-container">
+                <img
+                  src="./assets/images/icon-person.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <input
+                  type="number"
+                  id="number-of-people"
+                  name="number-of-people"
+                  placeholder="0"
+                  min="1"
+                  step="1"
+                  aria-invalid="false"
+                  aria-errormessage="number-of-people-error"
+                />
+              </div>
+            </label>
+            <p role="alert">
+              <span
+                id="number-of-people-error"
+                class="errormessage"
+                aria-live="polite"
+                aria-hidden="true"
+                aria-atomic="true"
+              >
+                Can't be zero
+              </span>
             </p>
           </div>
           <div class="results-section">
