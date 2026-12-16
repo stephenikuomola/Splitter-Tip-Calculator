@@ -76,6 +76,30 @@ The Tip Calculator should be responsive across all devices.
 --radius-full: 999px;
 ```
 
+## Duration
+
+```css
+--theme-duration-0_1: 100ms;
+--theme-duration-0_2: 200ms;
+--theme-duration-0_3: 300ms;
+--theme-duration-0_4: 400ms;
+--theme-duration-0_5: 500ms;
+--theme-duration-0_6: 600ms;
+--theme-duration-0_7: 700ms;
+--theme-duration-0_8: 800ms;
+--theme-duration-0_9: 900ms;
+--theme-duration-1_0: 1s;
+--theme-duration-2_0: 2s;
+--theme-duration-3_0: 3s;
+--theme-duration-4_0: 4s;
+--theme-duration-5_0: 5s;
+--theme-duration-6_0: 6s;
+--theme-duration-7_0: 7s;
+--theme-duration-8_0: 8s;
+--theme-duration-9_0: 9s;
+--theme-duration-10_0: 10s;
+```
+
 ## Favicon Links
 
 ```html
@@ -322,14 +346,14 @@ input[type='number']::-webkit-outer-spin-button {
 
 input[type='number'] {
   -moz-appearance: textfield;
-  -webkit-appearance: textfield; 
+  -webkit-appearance: textfield;
   appearance: textfield;
 }
 
 /* Customize the arrow for a select element */
 select {
   /* The placeholder color */
-  color: inherit 
+  color: inherit
 
   /* hides the native UI */
   -webkit-appearance: none;

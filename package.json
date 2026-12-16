@@ -1,4 +1,10 @@
 {
+    "@parcel/transformer-css": {
+        "drafts": {
+            "customMedia": true,
+            "nesting": true
+        }
+    },
     "author": "Damilola Ikuomola",
     "browserslist": "> 0.3%, last 2 versions, Firefox ESR, not dead",
     "dependencies": {

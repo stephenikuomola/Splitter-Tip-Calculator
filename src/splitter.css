@@ -19,13 +19,37 @@
   --grey-550: hsl(180, 18%, 40%);
   --grey-600: hsl(180, 25%, 32%);
 
+  /* Duration */
+  --theme-duration-0_1: 100ms;
+  --theme-duration-0_2: 200ms;
+  --theme-duration-0_3: 300ms;
+  --theme-duration-0_4: 400ms;
+  --theme-duration-0_5: 500ms;
+  --theme-duration-0_6: 600ms;
+  --theme-duration-0_7: 700ms;
+  --theme-duration-0_8: 800ms;
+  --theme-duration-0_9: 900ms;
+  --theme-duration-1_0: 1s;
+  --theme-duration-2_0: 2s;
+  --theme-duration-3_0: 3s;
+  --theme-duration-4_0: 4s;
+  --theme-duration-5_0: 5s;
+  --theme-duration-6_0: 6s;
+  --theme-duration-7_0: 7s;
+  --theme-duration-8_0: 8s;
+  --theme-duration-9_0: 9s;
+  --theme-duration-10_0: 10s;
+
   /* Spacing */
   --spacing-0: calc(0 / 16 * 1rem);
   --spacing-100: calc(8 / 16 * 1rem);
-  --spacing-200: calc(16 / 16 * 1rem);
-  --spacing-300: calc(24 / 16 * 1rem);
-  --spacing-400: calc(32 / 16 * 1rem);
-  --spacing-600: calc(48 / 16 * 1rem);
+  --spacing-200: calc(8.96 / 16 * 1rem);
+  --spacing-400: calc(16 / 16 * 1rem);
+  --spacing-500: calc(24 / 16 * 1rem);
+  --spacing-600: calc(32 / 16 * 1rem);
+  --spacing-650: calc(40 / 16 * 1rem);
+  --spacing-700: calc(48 / 16 * 1rem);
+  --spacing-800: calc(75.52 / 16 * 1rem);
   --spacing-1000: calc(80 / 16 * 1rem);
   --spacing-1200: calc(96 / 16 * 1rem);
   --spacing-1500: calc(120 / 16 * 1rem);
@@ -91,14 +115,16 @@
 }
 
 /* CSS Resets */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
-  overflow: hidden;
+  overflow-x: hidden;
   /* The style below prevents font-style inflation */
   text-size-adjust: none;
   -moz-text-size-adjust: none;
@@ -110,7 +136,7 @@ html:focus-within {
   scroll-behavior: smooth;
 }
 
-/* For screen readers */
+/* For screen readers only */
 .sr-only {
   position: absolute;
   width: var(--sr-only-width);
@@ -122,3 +148,559 @@ html:focus-within {
   top: var(--sr-only-top);
 }
 
+/* Avoid text overflow */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Balance text wrappings on the heading */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: var(--font-lineheight-0);
+}
+
+/* Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  -webkit-max-inline-size: 100%;
+  max-inline-size: 100%;
+  -webkit-logical-height: auto;
+  block-size: auto;
+  display: var(--block);
+}
+
+img {
+  object-fit: cover;
+}
+
+/* All buttons should have this style */
+button {
+  appearance: none;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Inherits fonts for input, textarea, select */
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  -webkit-max-inline-size: 100%;
+  max-inline-size: 100%;
+  inline-size: 100%;
+}
+
+body {
+  -webkit-logical-width: 100%;
+  inline-size: 100%;
+  min-block-size: 100svh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: var(--ff-space-mono-monospace);
+  background-color: var(--grey-200);
+}
+
+/* Remove the text-decoration style for all anchor elements */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove the mark of the list items */
+li {
+  list-style-type: none;
+  color: inherit;
+}
+
+/* We make sure that the text areas without rows are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* All anchor and button elements have an outline of none when focused */
+a:focus,
+button:focus,
+input:focus {
+  outline: none;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Anything that has been anchored to should have an extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* A simple reset for the fieldset and legend */
+fieldset,
+legend {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  -webkit-min-inline-size: 0;
+  min-inline-size: 0;
+}
+
+/* Set all the input elements with a type attribute and exact attribute values listed to have a width of auto */
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+input[type="button"] {
+  inline-size: auto;
+}
+
+/* Little increment and decrement buttons that appear on number input fields when selected should be removed. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Customize the arrow for a select element */
+select {
+  /* The placeholder color */
+  color: inherit;
+
+  /* hides the native UI */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  /* prevents input text from running into the background image */
+  padding-inline-end: 1.5em;
+
+  /* Using a background image to customize the arrow for the select */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8" fill="none" stroke="black"><path d="M7.5 3L4 6 .5 3"/></svg>');
+  background-size: 0.7em;
+  background-repeat: no-repeat;
+  background-position: calc(100% - 0.5em) 50%;
+}
+
+/* Remove all animations and transitions for people that prefer not to see them */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--motion-preferred-duration) !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: var(--motion-preferred-duration) !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Named media-queries with custom-media */
+@custom-media --md-n-above (width >= 768px);
+@custom-media --lg-n-above (width >= 1024px);
+@custom-media --mouse (hover) and (pointer: fine);
+
+/* Logo styles  */
+header {
+  display: var(--flex);
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--size-8);
+}
+
+.logo:focus-visible {
+  outline: 3px dashed var(--green-900);
+  outline-offset: 8px;
+}
+
+/* The form styles */
+form {
+  display: var(--flex);
+  flex-direction: column;
+  gap: var(--size-8);
+
+  @media(--lg-n-above) {
+    flex-direction: row;
+  }
+}
+
+/* The input section container */
+.calculator-interface__input-section {
+  flex: 1 1 0%;
+}
+
+.results-section {
+  flex: 1 1 0%; 
+}
+
+/* Calculator Styles */
+.calculator-interface {
+  background-color: var(--white);
+  border-radius: var(--border-size-5);
+  padding-block: var(--size-8);
+  padding-inline: var(--size-fluid-3);
+
+  @media (--md-n-above) {
+    margin-inline: auto;
+    inline-size: min(79%, calc(920 / 16 * 1rem));
+    padding-inline: var(--spacing-800);
+  }
+
+  @media (--lg-n-above) {
+    padding-inline: var(--spacing-650);
+    padding-block: var(--size-7);
+  }
+}
+
+.bill-section {
+  margin-block-end: calc(40 / 16 * 1rem);
+}
+
+.bill-section,
+.number-of-people-section,
+.custom-tip-input {
+  position: relative;
+}
+
+fieldset {
+  margin-block-end: calc(40 / 16 * 1rem);
+}
+
+legend {
+  margin-block-end: var(--size-2);
+}
+
+.bill-section > p,
+.number-of-people-section > p {
+  position: absolute;
+  color: var(--orange);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-size: var(--font-size-00);
+  /* font-size: var(--font-size-1); => Use this for tablet and desktop */
+  font-weight: var(--font-weight-7);
+  font-size: normal;
+  line-height: var(--line-height-3);
+  top: 0;
+  right: 0;
+}
+
+.hidden {
+  visibility: hidden;
+  opacity: 0.01;
+}
+
+.bill-section__label-text,
+.number-of-people-section__label-text,
+legend {
+  color: var(--grey-500);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-1);
+  line-height: var(--line-height-3);
+  font-style: normal;
+}
+
+.bill-section__input-container,
+.number-of-people-section__input-container {
+  display: var(--flex);
+  background-color: var(--grey-50);
+  padding-block: calc(6.06 / 16 * 1rem);
+  padding-inline: calc(18.4 / 16 * 1rem);
+  margin-block-start: var(--size-2);
+  border-radius: var(--border-size-3);
+  justify-content: space-between;
+  align-items: center;
+
+
+  &:has(input[class~="error"]) {
+    outline: 2px solid var(--orange);
+  }
+
+  @media (--mouse) {
+    &:is(:hover) {
+      cursor: pointer;
+    }
+
+    &:is(:focus-within) {
+      outline: 2px solid var(--green-400);
+    }
+  }
+}
+
+input[class~="number"] {
+  color: var(--green-900);
+  font-style: normal;
+  line-height: var(--line-height-3);
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-4);
+  border: none;
+  background-color: transparent;
+  caret-color: var(--green-900);
+  cursor:pointer;
+}
+
+input[class~="bill"],
+input[class~="number-of-people"] {
+  flex-basis: 6.5rem;
+  text-align: right;
+}
+
+input[class~="number"]::placeholder {
+  color: var(--green-900);
+  opacity: 0.35;
+  font-style: normal;
+  line-height: var(--line-height-3);
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-4);
+}
+
+input[class~="bill"]::placeholder,
+input[class~="number-of-people"]::placeholder {
+  text-align: right;
+}
+
+/* Styling the tip percentage options */
+.tip-percentage-options {
+  display: var(--flex);
+  gap: var(--size-3);
+  flex-wrap: wrap;
+}
+
+.tip-percentage-options > * {
+  flex-basis: calc((100% - 16px) / 2);
+
+  @media (--md-n-above) {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+input[type="radio"] + span {
+  display: var(--inline-flex);
+  justify-content: center;
+  align-items: center;
+  background-color: var(--green-900);
+  border-radius: var(--border-size-3);
+  color: var(--white);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-style: normal;
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-4);
+  line-height: var(--line-height-3);
+  padding-block: calc(6.08 / 16 * 1rem);
+  padding-inline: calc(18.4 / 16 * 1rem);
+  inline-size: 100%;
+  transition:
+    background-color var(--theme-duration-0_5) ease,
+    color var(--theme-duration-0_5) ease;
+  cursor: pointer;
+
+  @media (--mouse) {
+    &:is(:hover, :focus-visible) {
+      background-color: var(--green-200);
+      color: var(--green-900);
+    }
+  }
+}
+
+input[type="radio"]:focus-visible + span {
+  background-color: var(--green-200);
+  color: var(--green-900);
+}
+
+input[type="radio"]:checked + span {
+  background-color: var(--green-400);
+  color: var(--green-900);
+}
+
+input[type="radio"]:checked:focus-visible + span {
+  background-color: var(--green-200);
+  color: var(--green-900);
+}
+
+input[class~="custom"] {
+  text-align: center;
+  border-radius: var(--border-size-3);
+  block-size: 100%;
+  background-color: var(--grey-50);
+
+  @media(--mouse) {
+    &:focus {
+      outline: 2px solid var(--green-400); 
+    }
+  }
+}
+
+.custom-tip-input input[class~="error"] {
+  outline: 2px solid var(--orange);
+}
+
+input[class~="custom"]::placeholder {
+  text-align: center;
+}
+
+.custom-tip-input > p {
+  position: absolute;
+  color: var(--orange);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-size: var(--font-size-00);
+  font-weight: var(--font-weight-7);
+  font-style: normal;
+  line-height: var(--line-height-3);
+  top: calc(40 / 16 * 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* Styling the result section */
+.results-section {
+  display: var(--flex);
+  flex-direction: column;
+  gap: var(--size-7);
+  border-radius: var(--radius-12);
+  background-color: var(--green-900);
+  padding-block: var(--size-fluid-4);
+  padding-inline: var(--size-fluid-3);
+
+  /* Set the gap for desktop devices */
+  @media (--lg-n-above) {
+    & {
+      gap: unset;
+      padding-block: var(--size-7);
+    }
+  }
+}
+
+.result-section__wrapper {
+  display: var(--flex);
+  flex-direction: column;
+  gap: var(--size-5);
+}
+
+.result-section__wrapper-tip-amount-per-person,
+.result-section__wrapper-total-per-person {
+  display: var(--flex);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.results-section-feedback-text span:first-child {
+  font-style: normal;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-1);
+  color: var(--white);
+  line-height: var(--font-lineheight-3);
+}
+
+.results-section-feedback-text span:last-child {
+  display: block;
+  font-style: normal;
+  font-weight: var(--font-weight-7);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  color: var(--grey-400);
+  line-height: var(--line-height-text-preset-6);
+  font-size: var(--font-size-text-preset-6);
+}
+
+output {
+  line-height: var(--font-lineheight-3);
+  font-style: normal;
+  font-weight: var(--font-weight-7);
+  font-size: var(--font-size-5);
+  color: var(--green-400);
+}
+
+.reset-btn {
+  background-color: var(--green-400);
+  border-radius: var(--border-size-3);
+  padding-block: var(--spacing-200);
+  text-transform: uppercase;
+  color: var(--green-900);
+  font-size: var(--size-4);
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-style: normal;
+  font-weight: var(--font-weight-7);
+  line-height: var(--font-lineheight-3);
+  cursor: point;
+  transition: background-color var(--theme-duration-0_5) ease;
+
+  &:disabled {
+    background-color: var(--green-750);
+    color: var(--green-800);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    background-color: var(--green-200);
+  }
+
+  @media (--mouse) {
+    &:is(:hover) {
+      background-color: var(--green-200);
+    }
+
+    &:disabled:is(:hover) {
+      background-color: var(--green-750);
+    }
+  }
+
+  @media (--lg-n-above ) {
+    & {
+      margin-block-start: auto
+    }
+  }
+}

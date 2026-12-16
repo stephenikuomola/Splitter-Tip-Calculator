@@ -68,153 +68,169 @@
         </h1>
         <!-- Most likely CSS Grid might be used here -->
         <form id="form" novalidate>
-          <div class="bill-section">
-            <label for="bill">
-              <span class="bill-section__label-text">Bill</span>
-              <div class="bill-section__input-container">
-                <img
-                  src="./assets/images/icon-naira.svg"
-                  alt=""
+          <div class="calculator-interface__input-section">
+            <div class="bill-section">
+              <label for="bill">
+                <span class="bill-section__label-text">Bill</span>
+                <div class="bill-section__input-container">
+                  <img
+                    src="./assets/images/icon-naira.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <input
+                    aria-invalid="false"
+                    aria-errormessage="bill-error"
+                    class="number bill"
+                    type="number"
+                    id="bill"
+                    name="bill"
+                    placeholder="0"
+                    inputmode="decimal"
+                    min="0.1"
+                  />
+                </div>
+              </label>
+              <p role="alert">
+                <span
+                  class="hidden"
+                  id="bill-error"
+                  class="errormessage"
+                  aria-live="polite"
                   aria-hidden="true"
-                />
-                <input
-                  aria-invalid="false"
-                  aria-errormessage="bill-error"
-                  type="number"
-                  id="bill"
-                  name="bill"
-                  placeholder="0"
-                  inputmode="decimal"
-                  min="0.1"
-                />
+                  aria-atomic="true"
+                >
+                  Can't be zero
+                </span>
+              </p>
+            </div>
+            <fieldset>
+              <legend>Select Tip %</legend>
+              <div class="tip-percentage-options">
+                <label for="tip-5">
+                  <input
+                    type="radio"
+                    name="tip"
+                    id="tip-5"
+                    value="5"
+                    aria-labelledby="tip-5-percent"
+                    class="sr-only"
+                  />
+                  <span id="tip-5-percent">5%</span>
+                </label>
+                <label for="tip-10">
+                  <input
+                    type="radio"
+                    name="tip"
+                    id="tip-10"
+                    value="10"
+                    aria-labelledby="tip-10-percent"
+                    class="sr-only"
+                  />
+                  <span id="tip-10-percent">10%</span>
+                </label>
+                <label for="tip-15">
+                  <input
+                    type="radio"
+                    name="tip"
+                    id="tip-15"
+                    value="15"
+                    aria-labelledby="tip-15-percent"
+                    class="sr-only"
+                  />
+                  <span id="tip-15-percent">15%</span>
+                </label>
+                <label for="tip-25">
+                  <input
+                    type="radio"
+                    name="tip"
+                    id="tip-25"
+                    value="25"
+                    aria-labelledby="tip-25-percent"
+                    class="sr-only"
+                  />
+                  <span id="tip-25-percent">25%</span>
+                </label>
+                <label for="tip-50">
+                  <input
+                    type="radio"
+                    name="tip"
+                    id="tip-50"
+                    value="50"
+                    aria-labelledby="tip-50-percent"
+                    class="sr-only"
+                  />
+                  <span id="tip-50-percent">50%</span>
+                </label>
+                <div class="custom-tip-input">
+                  <label for="tip-custom">
+                    <span class="sr-only">Enter a Custom Tip</span>
+                    <input
+                      type="number"
+                      name="tip"
+                      id="tip-custom"
+                      placeholder="Custom"
+                      aria-invalid="false"
+                      aria-errormessage="tip-custom-error"
+                      min="1"
+                      step="1"
+                      inputmode="numeric"
+                      class="number custom"
+                    />
+                  </label>
+                  <p role="alert">
+                    <span
+                      class="hidden"
+                      id="tip-custom-error"
+                      class="errormessage"
+                      aria-live="polite"
+                      aria-hidden="false"
+                      aria-atomic="true"
+                    >
+                      Can't be zero
+                    </span>
+                  </p>
+                </div>
               </div>
-            </label>
-            <p role="alert">
-              <span
-                id="bill-error"
-                class="errormessage"
-                aria-live="polite"
-                aria-hidden="true"
-                aria-atomic="true"
-              >
-                Can't be zero
-              </span>
-            </p>
-          </div>
-          <fieldset>
-            <legend>Select Tip %</legend>
-            <label for="tip-5">
-              <input
-                type="radio"
-                name="tip"
-                id="tip-5"
-                value="5"
-                aria-labelledby="tip-5-percent"
-                class=""
-              />
-              <span id="tip-5-percent">5%</span>
-            </label>
-            <label for="tip-10">
-              <input
-                type="radio"
-                name="tip"
-                id="tip-10"
-                value="10"
-                aria-labelledby="tip-10-percent"
-              />
-              <span id="tip-10-percent">10%</span>
-            </label>
-            <label for="tip-15">
-              <input
-                type="radio"
-                name="tip"
-                id="tip-15"
-                value="15"
-                aria-labelledby="tip-15-percent"
-              />
-              <span id="tip-15-percent">15%</span>
-            </label>
-            <label for="tip-25">
-              <input
-                type="radio"
-                name="tip"
-                id="tip-25"
-                value="25"
-                aria-labelledby="tip-25-percent"
-              />
-              <span id="tip-25-percent">25%</span>
-            </label>
-            <label for="tip-50">
-              <input
-                type="radio"
-                name="tip"
-                id="tip-50"
-                value="50"
-                aria-labelledby="tip-50-percent"
-                inputmode="numeric"
-              />
-              <span id="tip-50-percent">50%</span>
-            </label>
-            <label for="tip-custom">
-              <span class="sr-only">Enter a Custom Tip</span>
-              <input
-                type="number"
-                name="tip"
-                id="tip-custom"
-                placeholder="Custom"
-                aria-invalid="false"
-                aria-errormessage="tip-custom-error"
-                minimum="1"
-                step="1"
-                inputmode="numeric"
-              />
-            </label>
-            <p role="alert">
-              <span
-                id="tip-custom-error"
-                class="errormessage"
-                aria-live="polite"
-                aria-hidden="false"
-                aria-atomic="true"
-              >
-                Can't be zero
-              </span>
-            </p>
-          </fieldset>
-          <div class="number-of-people-section">
-            <label for="number-of-people">
-              <span class="number-of-people-section__label-text"
-                >Number of People</span
-              >
-              <div class="number-of-people-section__input-container">
-                <img
-                  src="./assets/images/icon-person.svg"
-                  alt=""
+            </fieldset>
+            <div class="number-of-people-section">
+              <label for="number-of-people">
+                <span class="number-of-people-section__label-text"
+                  >Number of People</span
+                >
+                <div class="number-of-people-section__input-container">
+                  <img
+                    src="./assets/images/icon-person.svg"
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="number"
+                    class="number number-of-people"
+                    id="number-of-people"
+                    name="number-of-people"
+                    placeholder="0"
+                    min="1"
+                    step="1"
+                    aria-invalid="false"
+                    aria-errormessage="number-of-people-error"
+                  />
+                </div>
+              </label>
+              <p role="alert">
+                <span
+                  class="hidden"
+                  ;
+                  id="number-of-people-error"
+                  class="errormessage"
+                  aria-live="polite"
                   aria-hidden="true"
-                />
-                <input
-                  type="number"
-                  id="number-of-people"
-                  name="number-of-people"
-                  placeholder="0"
-                  min="1"
-                  step="1"
-                  aria-invalid="false"
-                  aria-errormessage="number-of-people-error"
-                />
-              </div>
-            </label>
-            <p role="alert">
-              <span
-                id="number-of-people-error"
-                class="errormessage"
-                aria-live="polite"
-                aria-hidden="true"
-                aria-atomic="true"
-              >
-                Can't be zero
-              </span>
-            </p>
+                  aria-atomic="true"
+                >
+                  Can't be zero
+                </span>
+              </p>
+            </div>
           </div>
           <div class="results-section">
             <div class="result-section__wrapper">
