@@ -17,9 +17,7 @@ class TipCalculatorComponent {
     const tipOptions = document.querySelectorAll("input[type='radio']");
     // if (!(evtObj.target instanceof HTMLInputElement)) return;
 
-
-    // Input validation: if Bill or Number of people is 0, display an inline error message: “Can’t be zero”.
-
+    // Find a way to ensure that the user cannot enter “-” or “+” when entering input field with type of number.
   }
 }
 

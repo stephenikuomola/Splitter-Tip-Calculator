@@ -358,7 +358,7 @@ form {
   flex-direction: column;
   gap: var(--size-8);
 
-  @media(--lg-n-above) {
+  @media (--lg-n-above) {
     flex-direction: row;
   }
 }
@@ -369,7 +369,7 @@ form {
 }
 
 .results-section {
-  flex: 1 1 0%; 
+  flex: 1 1 0%;
 }
 
 /* Calculator Styles */
@@ -454,7 +454,6 @@ legend {
   justify-content: space-between;
   align-items: center;
 
-
   &:has(input[class~="error"]) {
     outline: 2px solid var(--orange);
   }
@@ -479,7 +478,7 @@ input[class~="number"] {
   border: none;
   background-color: transparent;
   caret-color: var(--green-900);
-  cursor:pointer;
+  cursor: pointer;
 }
 
 input[class~="bill"],
@@ -568,9 +567,9 @@ input[class~="custom"] {
   block-size: 100%;
   background-color: var(--grey-50);
 
-  @media(--mouse) {
+  @media (--mouse) {
     &:focus {
-      outline: 2px solid var(--green-400); 
+      outline: 2px solid var(--green-400);
     }
   }
 }
@@ -698,9 +697,9 @@ output {
     }
   }
 
-  @media (--lg-n-above ) {
+  @media (--lg-n-above) {
     & {
-      margin-block-start: auto
+      margin-block-start: auto;
     }
   }
 }
