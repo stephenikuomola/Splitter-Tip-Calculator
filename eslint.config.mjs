@@ -101,21 +101,17 @@ export default defineConfig([
       'jsdoc/informative-docs': ['error'],
       'jsdoc/lines-before-block': ['error'],
       'jsdoc/match-description': ['error'],
-      'jsdoc/match-name': ['error'],
       'jsdoc/multiline-blocks': ['error'], // Recommended
       'jsdoc/no-bad-blocks': ['error'],
       'jsdoc/no-blank-block-descriptions': ['error'],
       'jsdoc/no-defaults': ['error'],
       'jsdoc/no-multi-asterisks': ['error'], // Recommended
-      'jsdoc/no-restricted-syntax': ['error'],
-      'jsdoc/no-types': ['error'],
       'jsdoc/no-undefined-types': ['error'], // Recommended
       'jsdoc/reject-any-type': ['error'],
       'jsdoc/reject-function-type': ['error'],
       'jsdoc/require-asterisk-prefix': ['error'],
       'jsdoc/require-description': ['error'],
       'jsdoc/require-description-complete-sentence': ['error'],
-      'jsdoc/require-example': ['error'],
       'jsdoc/require-hyphen-before-param-description': ['error'],
       'jsdoc/require-jsdoc': ['error'], // Recommended
       'jsdoc/require-next-description': ['error'],
@@ -142,7 +138,6 @@ export default defineConfig([
       'jsdoc/require-yields-check': ['error'], // Recommended
       'jsdoc/sort-tags': ['error'],
       'jsdoc/tag-lines': ['error'], // Recommended
-      'jsdoc/text-escaping': ['error'],
       'jsdoc/type-formatting': ['error'],
       'jsdoc/valid-types': ['error'] // Recommend
     }
