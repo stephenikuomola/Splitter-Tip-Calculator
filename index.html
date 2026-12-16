@@ -82,7 +82,7 @@
                     aria-invalid="false"
                     aria-errormessage="bill-error"
                     class="number bill"
-                    type="number"
+                    type="text"
                     id="bill"
                     name="bill"
                     placeholder="0"
@@ -113,10 +113,10 @@
                     name="tip"
                     id="tip-5"
                     value="5"
-                    aria-labelledby="tip-5-percent"
+                    aria-labelledby="-5-percent-tip"
                     class="sr-only"
                   />
-                  <span id="tip-5-percent">5%</span>
+                  <span id="5-percent-tip">5%</span>
                 </label>
                 <label for="tip-10">
                   <input
@@ -124,10 +124,10 @@
                     name="tip"
                     id="tip-10"
                     value="10"
-                    aria-labelledby="tip-10-percent"
+                    aria-labelledby="10-percent-tip"
                     class="sr-only"
                   />
-                  <span id="tip-10-percent">10%</span>
+                  <span id="10-percent-tip">10%</span>
                 </label>
                 <label for="tip-15">
                   <input
@@ -135,10 +135,10 @@
                     name="tip"
                     id="tip-15"
                     value="15"
-                    aria-labelledby="tip-15-percent"
+                    aria-labelledby="15-percent-tip"
                     class="sr-only"
                   />
-                  <span id="tip-15-percent">15%</span>
+                  <span id="15-percent-tip">15%</span>
                 </label>
                 <label for="tip-25">
                   <input
@@ -146,10 +146,10 @@
                     name="tip"
                     id="tip-25"
                     value="25"
-                    aria-labelledby="tip-25-percent"
+                    aria-labelledby="25-percent-tip"
                     class="sr-only"
                   />
-                  <span id="tip-25-percent">25%</span>
+                  <span id="25-percent-tip">25%</span>
                 </label>
                 <label for="tip-50">
                   <input
@@ -157,24 +157,22 @@
                     name="tip"
                     id="tip-50"
                     value="50"
-                    aria-labelledby="tip-50-percent"
+                    aria-labelledby="50-percent-tip"
                     class="sr-only"
                   />
-                  <span id="tip-50-percent">50%</span>
+                  <span id="50-percent-tip">50%</span>
                 </label>
                 <div class="custom-tip-input">
                   <label for="tip-custom">
                     <span class="sr-only">Enter a Custom Tip</span>
                     <input
-                      type="number"
+                      type="text"
                       name="tip"
                       id="tip-custom"
                       placeholder="Custom"
                       aria-invalid="false"
                       aria-errormessage="tip-custom-error"
-                      min="1"
-                      step="1"
-                      inputmode="numeric"
+                      inputmode="decimal"
                       class="number custom"
                     />
                   </label>
@@ -205,15 +203,14 @@
                     aria-hidden="true"
                   />
                   <input
-                    type="number"
+                    type="text"
                     class="number number-of-people"
                     id="number-of-people"
                     name="number-of-people"
                     placeholder="0"
-                    min="1"
-                    step="1"
                     aria-invalid="false"
                     aria-errormessage="number-of-people-error"
+                    inputmode="numeric"
                   />
                 </div>
               </label>
