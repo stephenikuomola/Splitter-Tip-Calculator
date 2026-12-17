@@ -93,9 +93,8 @@
               </label>
               <p role="alert">
                 <span
-                  class="hidden"
+                  class="errormessage hidden"
                   id="bill-error"
-                  class="errormessage"
                   aria-live="polite"
                   aria-hidden="true"
                   aria-atomic="true"
@@ -113,7 +112,7 @@
                     name="tip"
                     id="tip-5"
                     value="5"
-                    aria-labelledby="-5-percent-tip"
+                    aria-labelledby="5-percent-tip"
                     class="sr-only"
                   />
                   <span id="5-percent-tip">5%</span>
@@ -178,14 +177,13 @@
                   </label>
                   <p role="alert">
                     <span
-                      class="hidden"
+                      class="errormessage hidden"
                       id="tip-custom-error"
-                      class="errormessage"
                       aria-live="polite"
-                      aria-hidden="false"
+                      aria-hidden="true"
                       aria-atomic="true"
                     >
-                      Can't be zero
+                      Can't exceed 100%
                     </span>
                   </p>
                 </div>
@@ -216,10 +214,8 @@
               </label>
               <p role="alert">
                 <span
-                  class="hidden"
-                  ;
+                  class="errormessage hidden"
                   id="number-of-people-error"
-                  class="errormessage"
                   aria-live="polite"
                   aria-hidden="true"
                   aria-atomic="true"
@@ -239,7 +235,12 @@
                   <span>Tip Amount</span>
                   <span>/ person</span>
                 </p>
-                <output name="tip-per-person" form="form">₦0.00</output>
+                <output
+                  for="bill tip-5 tip-10 tip-15 tip-25 tip-50 tip-custom number-of-people"
+                  name="tip-per-person"
+                  form="form"
+                  >₦0.00</output
+                >
               </div>
               <div class="result-section__wrapper-total-per-person">
                 <p
@@ -249,7 +250,12 @@
                   <span>Total</span>
                   <span>/ person</span>
                 </p>
-                <output name="total-per-person" form="form">₦0.00</output>
+                <output
+                  for="bill tip-5 tip-10 tip-15 tip-25 tip-50 tip-custom number-of-people"
+                  name="total-per-person"
+                  form="form"
+                  >₦0.00</output
+                >
               </div>
             </div>
             <button type="button" class="reset-btn" disabled>Reset</button>
