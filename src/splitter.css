@@ -287,16 +287,10 @@ input[type="button"] {
   inline-size: auto;
 }
 
-/* Little increment and decrement buttons that appear on number input fields when selected should be removed. */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
+input[type="text"] {
+  -moz-appearance: none;
+  -webkit-appearance: none;
   appearance: none;
-}
-
-input[type="number"] {
-  -moz-appearance: textfield;
-  -webkit-appearance: textfield;
-  appearance: textfield;
 }
 
 /* Customize the arrow for a select element */
@@ -402,7 +396,7 @@ form {
 }
 
 fieldset {
-  margin-block-end: calc(40 / 16 * 1rem);
+  margin-block-end: calc(72 / 16 * 1rem);
 }
 
 legend {
@@ -483,11 +477,11 @@ input[class~="number"] {
 
 input[class~="bill"],
 input[class~="number-of-people"] {
-  flex-basis: 6.5rem;
+  /* flex-basis: 6.5rem; */
   text-align: right;
 }
 
-input[class~="number"]::placeholder {
+input[class~="text"]::placeholder {
   color: var(--green-900);
   opacity: 0.35;
   font-style: normal;
