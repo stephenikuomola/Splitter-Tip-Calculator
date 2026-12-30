@@ -38,6 +38,7 @@
     "license": "ISC",
     "name": "tip-calculator-app-main",
     "scripts": {
+        "build": "parcel build index.html --dist-dir ./dist",
         "eslint": "npx eslint --fix .",
         "eslint:js": "npx eslint src/*.js",
         "prettier": "prettier --write .",
