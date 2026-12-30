@@ -95,9 +95,6 @@ class TipCalculatorComponent {
         MAXPERCENTAGE
       );
 
-    // const billAmount = parseFloat(bill) || ZERO;
-    // const tipPercentageValue = parseFloat(tipPercentage) || ZERO;
-    // const numOfPeopleValue = parseFloat(numOfPeople) || ZERO;
     const calculatorInputs = new Array(
       billAmount,
       tipPercentageValue,
