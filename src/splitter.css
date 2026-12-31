@@ -668,7 +668,7 @@ output {
   font-style: normal;
   font-weight: var(--font-weight-7);
   line-height: var(--font-lineheight-3);
-  cursor: point;
+  cursor: pointer;
   transition: background-color var(--theme-duration-0_5) ease;
 
   &:disabled {
