@@ -1,6 +1,9 @@
 class TipCalculatorComponent {
   #btn = /**@type {HTMLButtonElement} */ (document.querySelector('.reset-btn'));
   #form = /**@type {HTMLFormElement}*/ (document.getElementById('form'));
+  #formatCurrency = /**@type {Intl.NumberFormat}*/ (
+    new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' })
+  );
   constructor() {
     this.#form?.addEventListener('input', this.#handleFormInput.bind(this));
 
@@ -172,6 +175,9 @@ class TipCalculatorComponent {
       parseFloat(numOfPeopleAsString) === ZERO
     );
 
+    // TODO
+    // What if there is an '' or '.' because using parseFloat should give us NaN
+
     const billAmount = parseFloat(billAsString) || ZERO;
     const tipPercentageValue =
       parseFloat(tipPercentageAsString) > MAXPERCENTAGE
@@ -218,10 +224,7 @@ class TipCalculatorComponent {
       element.value = `₦0.00`;
     } else {
       //Using the Intl.NumberFormat() constructor
-      element.value = new Intl.NumberFormat('en-NG', {
-        style: 'currency',
-        currency: 'NGN'
-      }).format(tipAmountPerPerson);
+      element.value = this.#formatCurrency.format(tipAmountPerPerson);
     }
   }
 
@@ -234,10 +237,7 @@ class TipCalculatorComponent {
     if (!Number.isFinite(totalPerPerson)) {
       element.value = `₦0.00`;
     } else {
-      element.value = new Intl.NumberFormat('en-NG', {
-        style: 'currency',
-        currency: 'NGN'
-      }).format(totalPerPerson);
+      element.value = this.#formatCurrency.format(totalPerPerson);
     }
   }
 
