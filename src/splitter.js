@@ -175,8 +175,8 @@ class TipCalculatorComponent {
       parseFloat(numOfPeopleAsString) === ZERO
     );
 
-    // TODO
     // What if there is an '' or '.' because using parseFloat should give us NaN
+    // If I ever do this project again then I will implement this feature👆🏽
 
     const billAmount = parseFloat(billAsString) || ZERO;
     const tipPercentageValue =
